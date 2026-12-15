@@ -1,15 +1,26 @@
+import { Button } from "@ui-sdk/react/button";
+import { Field, FieldLabel } from "@ui-sdk/react/field";
+import { Input } from "@ui-sdk/react/input";
 import type { RaceRecord } from "@/lib/season";
 
 type RaceAction = (formData: FormData) => void | Promise<void>;
+
+export type StartgeldOnRace = {
+  canRequest: boolean;
+  existing: { amountLabel: string; status: "open" | "closed" } | null;
+  requestAction: RaceAction;
+};
 
 export function RaceView({
   race,
   addAction,
   removeAction,
+  startgeld,
 }: {
   race: RaceRecord;
   addAction: RaceAction;
   removeAction: RaceAction;
+  startgeld?: StartgeldOnRace;
 }) {
   return (
     <main className="page">
@@ -29,7 +40,7 @@ export function RaceView({
               <form action={removeAction}>
                 <input type="hidden" name="raceId" value={race.id} />
                 <input type="hidden" name="name" value={name} />
-                <button type="submit">Remove {name}</button>
+                <Button type="submit">Remove {name}</Button>
               </form>
             )}
           </li>
@@ -37,14 +48,29 @@ export function RaceView({
       </ol>
       {race.cancelled ? null : (
         <form action={addAction}>
-          <label>
-            Rider name
-            <input name="name" />
-          </label>
+          <Field>
+            <FieldLabel>Rider name</FieldLabel>
+            <Input name="name" />
+          </Field>
           <input type="hidden" name="raceId" value={race.id} />
-          <button type="submit">Add</button>
+          <Button type="submit">Add</Button>
         </form>
       )}
+      {startgeld?.existing ? (
+        <p>
+          Startgeld {startgeld.existing.amountLabel} {startgeld.existing.status}
+        </p>
+      ) : null}
+      {startgeld?.canRequest && !race.cancelled && !startgeld.existing ? (
+        <form action={startgeld.requestAction}>
+          <Field>
+            <FieldLabel>Amount</FieldLabel>
+            <Input name="amount" />
+          </Field>
+          <input type="hidden" name="raceId" value={race.id} />
+          <Button type="submit">Request Startgeld</Button>
+        </form>
+      ) : null}
     </main>
   );
 }

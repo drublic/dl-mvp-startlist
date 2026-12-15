@@ -5,6 +5,9 @@ export function Calendars({ categories }: { categories: CategoryRecord[] }) {
   return (
     <main className="page">
       <h1>Startlist</h1>
+      <p>
+        <Link href="/official">Official races</Link>
+      </p>
       {categories.map((category) => (
         <section
           key={category.id}

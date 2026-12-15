@@ -40,7 +40,13 @@ describe("season database", () => {
       )
       .all()
       .map((row) => row.name);
-    expect(names).toEqual(["categories", "races", "riders"]);
+    expect(names).toEqual([
+      "categories",
+      "races",
+      "riders",
+      "startgeld_requests",
+      "official_races",
+    ]);
     expect(process.env.STARTLIST_DB).toMatch(/startlist\.sqlite$/);
   });
 

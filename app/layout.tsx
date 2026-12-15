@@ -1,5 +1,10 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Lato } from "next/font/google";
+import Script from "next/script";
+import { appearanceBootScript } from "@/lib/appearance";
+import { currentSession } from "@/lib/current-session";
+import { signOutAction } from "./session-actions";
 import { SiteHeader } from "./site-header";
 import "./globals.css";
 
@@ -21,11 +26,21 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${lato.variable}`}>
+    <html lang="en" className={`${bricolage.variable} ${lato.variable}`} suppressHydrationWarning>
       <body>
-        <SiteHeader />
+        <Script id="startlist-appearance" strategy="beforeInteractive">
+          {appearanceBootScript()}
+        </Script>
+        <Suspense fallback={<SiteHeader session={null} />}>
+          <SignedInHeader />
+        </Suspense>
         {children}
       </body>
     </html>
   );
+}
+
+async function SignedInHeader() {
+  const session = await currentSession();
+  return <SiteHeader session={session} signOutAction={signOutAction} />;
 }

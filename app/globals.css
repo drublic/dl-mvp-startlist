@@ -5,6 +5,13 @@
   --cream: #f5f1e8;
 }
 
+[data-theme="dark"] {
+  --accent: #ff4801;
+  --ink: #f5f1e8;
+  --link: #9ec9e0;
+  --cream: #1c1a14;
+}
+
 html,
 body {
   margin: 0;
@@ -30,11 +37,18 @@ a {
   top: 0;
   z-index: 10;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1rem 1.5rem;
   padding: 0.75rem 1.25rem;
   background: var(--cream);
   border-bottom: 3px solid var(--accent);
+}
+
+[data-theme="dark"] .brand {
+  background: #f5f1e8;
+  line-height: 0;
+  padding: 0.2rem 0.35rem;
 }
 
 .site-header nav {
@@ -42,8 +56,36 @@ a {
   gap: 1rem;
 }
 
+.appearance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0 0 0 auto;
+  border: 0;
+  padding: 0;
+  color: inherit;
+}
+
+.appearance legend {
+  padding: 0;
+}
+
+.appearance label {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
 .account {
-  margin-left: auto;
+  margin-left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.account form {
+  margin: 0;
 }
 
 .page {
@@ -83,8 +125,44 @@ form {
   align-items: center;
 }
 
-button,
-input {
+[data-slot="button"],
+[data-slot="input"],
+[data-slot="password-input-control"] {
   font: inherit;
   color: var(--ink);
+  background: var(--cream);
+  border: 1px solid var(--ink);
+}
+
+[data-slot="segmented-control"] {
+  position: relative;
+  display: inline-flex;
+  isolation: isolate;
+  gap: 0.25rem;
+}
+
+[data-slot="segmented-control-item"] {
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  padding: 0.2rem 0.5rem;
+}
+
+[data-slot="segmented-control-item"][data-checked] {
+  color: #1c1a14;
+}
+
+[data-slot="segmented-control-indicator"] {
+  position: absolute;
+  z-index: -1;
+  top: var(--segmented-control-indicator-top);
+  left: var(--segmented-control-indicator-left);
+  width: var(--segmented-control-indicator-width);
+  height: var(--segmented-control-indicator-height);
+  background: var(--accent);
+}
+
+[data-slot="segmented-control-indicator"]:not([data-visible]) {
+  display: none;
 }

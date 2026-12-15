@@ -43,6 +43,23 @@ export function getDb(): DatabaseSync {
       position INTEGER NOT NULL,
       FOREIGN KEY (race_id) REFERENCES races(id)
     );
+    CREATE TABLE IF NOT EXISTS startgeld_requests (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      rider_name TEXT NOT NULL,
+      race_id TEXT NOT NULL,
+      amount_cents INTEGER NOT NULL,
+      status TEXT NOT NULL,
+      UNIQUE (rider_name, race_id)
+    );
+    CREATE TABLE IF NOT EXISTS official_races (
+      id TEXT PRIMARY KEY,
+      slug TEXT NOT NULL,
+      name TEXT NOT NULL,
+      weekday TEXT NOT NULL,
+      date_label TEXT NOT NULL,
+      meldeschluss TEXT,
+      position INTEGER NOT NULL
+    );
   `);
   seedIfEmpty(db);
   open = { file, db };
