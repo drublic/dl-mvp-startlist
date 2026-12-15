@@ -29,19 +29,19 @@ The app SHALL use the club brand tokens: cream background `#f5f1e8`, ink `#1c1a1
 - **WHEN** the user views the header
 - **THEN** the brand mark is the DSD wordmark image (not a text-only substitute or unrelated logo)
 
-### Requirement: Empty landing under the chrome
-Under the shared header the app SHALL show a minimal empty state: an app title and/or short empty-state copy. The landing MUST NOT show calendars, race lists, rider lists, or Meldeschluss data in this change.
+### Requirement: Category navigation
+Primary navigation SHALL link to `/#amateure`, `/#elite-amateure`, and `/#frauen`. Those links SHALL be present on the landing view and on a race start list. Activating one SHALL open the landing view with that calendar in view. The other two calendars SHALL remain on that landing view. The header SHALL stay the shared sticky chrome (DSD wordmark, that navigation, and the account placeholder) on both views.
 
-#### Scenario: Empty state without season data
-- **WHEN** the user opens the app with no season data wired yet
-- **THEN** they see the shell plus a title or short empty-state message and do not see calendars or start lists
+#### Scenario: Nav from a race page opens the landing calendar
+- **WHEN** the user activates Elite-Amateure in the primary navigation on a race start list
+- **THEN** the landing view is shown at `/#elite-amateure`
+- **AND** the Elite-Amateure calendar is in view
+- **AND** the Amateure and Frauen calendars are still on that view
+- **AND** the DSD wordmark and the account placeholder are still in the header
 
-### Requirement: Navigation stubs
-Primary navigation entries that have no destination yet SHALL still appear in the header as stubs (visible controls that do not yet navigate to real feature pages).
-
-#### Scenario: Stub nav is visible
-- **WHEN** the user opens the app
-- **THEN** primary nav entries are visible even if activating them does not open a real feature page yet
+#### Scenario: Race view keeps the same header
+- **WHEN** the user opens a race start list
+- **THEN** the same header is visible, including the DSD wordmark, links to `/#amateure`, `/#elite-amateure`, and `/#frauen`, and the account placeholder
 
 ### Requirement: Account placeholder
 The header account area SHALL reserve space for signed-in identity and account actions. Real authentication is out of scope; a non-functional placeholder is sufficient.

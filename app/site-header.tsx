@@ -15,7 +15,9 @@ export function SiteHeader() {
         />
       </Link>
       <nav aria-label="Primary">
-        <a href="#home">Home</a>
+        <Link href="/#amateure">Amateure</Link>
+        <Link href="/#elite-amateure">Elite-Amateure</Link>
+        <Link href="/#frauen">Frauen</Link>
       </nav>
       <p className="account" aria-label="Account">
         Not signed in

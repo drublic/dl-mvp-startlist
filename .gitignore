@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local season database
+/data/*.sqlite
+/data/*.sqlite-wal
+/data/*.sqlite-shm

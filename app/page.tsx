@@ -1,8 +1,17 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
+import { Calendars } from "./calendars";
+import { listCalendars } from "@/lib/season";
+
 export default function Home() {
   return (
-    <main className="page">
-      <h1>Startlist</h1>
-      <p>The season list is empty. Races will show up here.</p>
-    </main>
+    <Suspense fallback={<p className="page">Loading the season…</p>}>
+      <SeasonCalendars />
+    </Suspense>
   );
+}
+
+async function SeasonCalendars() {
+  await connection();
+  return <Calendars categories={listCalendars()} />;
 }
