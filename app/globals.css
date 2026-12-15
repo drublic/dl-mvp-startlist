@@ -1,0 +1,52 @@
+:root {
+  --accent: #ff4801;
+  --ink: #1c1a14;
+  --link: #2c5e7a;
+  --cream: #f5f1e8;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-lato), Lato, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  font-weight: 600;
+}
+
+a {
+  color: var(--link);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--cream);
+  border-bottom: 3px solid var(--accent);
+}
+
+.site-header nav {
+  display: flex;
+  gap: 1rem;
+}
+
+.account {
+  margin-left: auto;
+}
+
+.page {
+  padding: 2rem 1.25rem 4rem;
+  max-width: 40rem;
+}
